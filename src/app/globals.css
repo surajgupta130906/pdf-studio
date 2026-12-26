@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand: #e5323e;
+  --color-brand-hover: #c92532;
+  --color-brand-soft: #fff1f2;
+
+  --color-bg-main: #f8f9fb;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f1f5f9;
+
+  --color-text-primary: #172033;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-soft: #fef2f2;
+
+  --color-tool-merge: #e5323e;
+  --color-tool-merge-hover: #c92532;
+  --color-tool-merge-soft: #fff1f2;
+
+  --color-tool-split: #ea780c;
+  --color-tool-split-hover: #c86407;
+  --color-tool-split-soft: #fff7ed;
+
+  --color-tool-organize: #356ae6;
+  --color-tool-organize-hover: #2553c2;
+  --color-tool-organize-soft: #eff6ff;
+
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 1px 3px rgba(23, 32, 51, 0.06);
+  --shadow-card-hover: 0 10px 25px -5px rgba(23, 32, 51, 0.08), 0 4px 10px -4px rgba(23, 32, 51, 0.04);
+}
+
+@theme inline {
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-soft: var(--color-brand-soft);
+
+  --color-bg-main: var(--color-bg-main);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-subtle: var(--color-bg-subtle);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+
+  --color-tool-merge: var(--color-tool-merge);
+  --color-tool-split: var(--color-tool-split);
+  --color-tool-organize: var(--color-tool-organize);
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  overflow-x: clip;
+}
+
+/* Tool cards use dynamic CSS variables for accent border/arrow on hover & focus */
+.tool-card {
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.tool-card:hover,
+.tool-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--tool-accent);
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 2px;
+}
+
+.tool-card:hover .tool-card-arrow,
+.tool-card:focus-visible .tool-card-arrow {
+  transform: translateX(4px);
+  color: var(--tool-accent);
+}
+
+.tool-card-arrow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+/* Consistent accessible focus outline */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tool-card:hover,
+  .tool-card:focus-visible {
+    transform: none;
+  }
+
+  .tool-card:hover .tool-card-arrow,
+  .tool-card:focus-visible .tool-card-arrow {
+    transform: none;
+  }
+}
+
+.studio { font-size: 14px; color: var(--color-text-primary); }
+.studio .bar { display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap; }
+.studio .panel, .studio .sheet {
+  display:flex; flex-direction:column; gap:12px; padding:16px; background:white;
+  border:1px solid var(--color-border); border-radius:14px; box-shadow:var(--shadow-card);
+}
+.studio .sheet { min-width:0; padding:8px; gap:5px; align-items:center; justify-content:space-between; }
+.studio .sheet .bar { width:100%; }
+.studio .sheet:has(:checked), .studio .sheet[data-over=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.studio :is(button,.picker,.primary) {
+  display:inline-flex; justify-content:center; align-items:center; gap:4px;
+  min-height:36px; padding:6px 9px; border:1px solid var(--color-border); border-radius:9px;
+  background:white; cursor:pointer; font-weight:500; font-size:13px;
+}
+.studio :is(button,.picker):hover { background:var(--color-bg-subtle); }
+.studio .picker:focus-within { outline:2px solid var(--accent); }
+.studio svg { width:16px; height:16px; }
+.studio button:disabled { opacity:.45; cursor:default; }
+.studio button.thumbnail { width:100%; height:158px; padding:6px; background:var(--color-bg-main); border:none; cursor:zoom-in; }
+.studio label { font-weight:500; cursor:pointer; }
+.studio :is(input,select):not([type=checkbox],[type=file]) {
+  display:block; width:100%; min-width:0; border:1px solid var(--color-border-strong);
+  background:white; border-radius:8px; padding:9px 6px; margin-top:4px; font-weight:400;
+}
+.studio :is(input,progress) { accent-color:var(--accent); }
+.studio input[type=checkbox] { width:17px; height:17px; vertical-align:middle; }
+.studio .primary, .studio button.primary:hover { color:white; background:#D62B38; font-size:16px; padding:12px; }
+.studio button.primary:hover { background:var(--color-brand-hover); }
+.studio small { color:var(--color-text-secondary); font-size:13px; }
+
